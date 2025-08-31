@@ -41,5 +41,12 @@ export function createTaskRoutes(taskController: TaskController): Router {
     taskController.updateTask.bind(taskController)
   );
 
+  // DELETE /api/tasks/:id - Delete task
+  router.delete(
+    '/:id',
+    validateParams(taskParamsSchema),
+    taskController.deleteTask.bind(taskController)
+  );
+
   return router;
 }

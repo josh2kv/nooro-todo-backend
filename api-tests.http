@@ -54,3 +54,8 @@ Content-Type: {{contentType}}
   "color": "blue",
   "completed": true
 } 
+
+
+### Delete Task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: {{contentType}}

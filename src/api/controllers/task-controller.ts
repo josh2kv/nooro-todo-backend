@@ -12,16 +12,12 @@ export class TaskController {
 
   async getTasks(_req: Request, res: Response): Promise<void> {
     const tasks = await this.taskService.getAllTasks();
+
     ApiResponse.success(res, tasks);
   }
 
   async getTaskById(req: TaskParamsRequest, res: Response): Promise<void> {
     const task = await this.taskService.getTaskById(req.params.id);
-
-    if (!task) {
-      ApiResponse.notFound(res, 'Task not found');
-      return;
-    }
 
     ApiResponse.success(res, task);
   }
@@ -34,6 +30,13 @@ export class TaskController {
 
   async updateTask(req: UpdateTaskRequest, res: Response): Promise<void> {
     const task = await this.taskService.updateTask(req.params.id, req.body);
+
     ApiResponse.success(res, task);
+  }
+
+  async deleteTask(req: TaskParamsRequest, res: Response): Promise<void> {
+    await this.taskService.deleteTask(req.params.id);
+
+    ApiResponse.success(res, null);
   }
 }

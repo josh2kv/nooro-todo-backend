@@ -42,4 +42,10 @@ export class TaskRepository {
       data: updateData,
     });
   }
+
+  async delete(id: string): Promise<void> {
+    await this.prisma.task.delete({
+      where: { id },
+    });
+  }
 }
