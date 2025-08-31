@@ -1,0 +1,7 @@
+dist/
+build/
+coverage/
+node_modules/
+*.js.map
+*.d.ts
+prisma/migrations/
