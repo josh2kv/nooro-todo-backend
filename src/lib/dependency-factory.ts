@@ -1,8 +1,14 @@
 import { PrismaClient } from '@/generated/prisma';
 import { connectDatabase, disconnectDatabase } from '@/config/database';
+import { TaskService } from '@/services/task-service';
+import { TaskRepository } from '@/repositories/task-repository';
+import { TaskController } from '@/api/controllers/task-controller';
 
 export interface Dependencies {
   prisma: PrismaClient;
+  taskRepository: TaskRepository;
+  taskService: TaskService;
+  taskController: TaskController;
 }
 
 export class DependencyFactory {
@@ -17,8 +23,15 @@ export class DependencyFactory {
       const prisma = new PrismaClient();
       await connectDatabase(prisma);
 
+      const taskRepository = new TaskRepository(prisma);
+      const taskService = new TaskService(taskRepository);
+      const taskController = new TaskController(taskService);
+
       this.dependencies = {
         prisma,
+        taskRepository,
+        taskService,
+        taskController,
       };
 
       return this.dependencies;
