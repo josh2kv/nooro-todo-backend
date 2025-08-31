@@ -1,5 +1,5 @@
 import { PrismaClient, Task } from '@/generated/prisma';
-import { CreateTask } from '@/schemas/task';
+import { CreateTask, UpdateTask } from '@/schemas/task';
 
 export class TaskRepository {
   constructor(private prisma: PrismaClient) {}
@@ -28,5 +28,18 @@ export class TaskRepository {
     });
 
     return task;
+  }
+
+  async update(id: string, data: UpdateTask): Promise<Task> {
+    const updateData: Partial<UpdateTask> = {};
+
+    if (data.title !== undefined) updateData.title = data.title;
+    if (data.color !== undefined) updateData.color = data.color;
+    if (data.completed !== undefined) updateData.completed = data.completed;
+
+    return await this.prisma.task.update({
+      where: { id },
+      data: updateData,
+    });
   }
 }

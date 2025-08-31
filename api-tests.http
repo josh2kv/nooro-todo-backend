@@ -43,3 +43,14 @@ Content-Type: {{contentType}}
   "title": "Test Task", 
   "color": "red"
 }
+
+
+### Update Task
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Test Task Updated",
+  "color": "blue",
+  "completed": true
+} 

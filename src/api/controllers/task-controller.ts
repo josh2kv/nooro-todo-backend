@@ -1,6 +1,10 @@
 import { Response, Request } from 'express';
 import { TaskService } from '@/services/task-service';
-import { CreateTaskRequest, TaskParamsRequest } from '@/types/express';
+import {
+  CreateTaskRequest,
+  TaskParamsRequest,
+  UpdateTaskRequest,
+} from '@/types/express';
 import { ApiResponse } from '@/utils/api-response';
 
 export class TaskController {
@@ -26,5 +30,10 @@ export class TaskController {
     const task = await this.taskService.createTask(req.body);
 
     ApiResponse.created(res, task);
+  }
+
+  async updateTask(req: UpdateTaskRequest, res: Response): Promise<void> {
+    const task = await this.taskService.updateTask(req.params.id, req.body);
+    ApiResponse.success(res, task);
   }
 }

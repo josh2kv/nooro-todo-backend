@@ -1,7 +1,15 @@
 import { Router } from 'express';
 import { TaskController } from '@/api/controllers/task-controller';
-import { validateBody, validateParams } from '@/api/middlewares/validation';
-import { createTaskSchema, taskParamsSchema } from '@/schemas/task';
+import {
+  validate,
+  validateBody,
+  validateParams,
+} from '@/api/middlewares/validation';
+import {
+  createTaskSchema,
+  taskParamsSchema,
+  updateTaskSchema,
+} from '@/schemas/task';
 
 export function createTaskRoutes(taskController: TaskController): Router {
   const router = Router() as Router;
@@ -21,6 +29,16 @@ export function createTaskRoutes(taskController: TaskController): Router {
     '/',
     validateBody(createTaskSchema),
     taskController.createTask.bind(taskController)
+  );
+
+  // PATCH /api/tasks/:id - Update task
+  router.patch(
+    '/:id',
+    validate({
+      body: updateTaskSchema,
+      params: taskParamsSchema,
+    }),
+    taskController.updateTask.bind(taskController)
   );
 
   return router;

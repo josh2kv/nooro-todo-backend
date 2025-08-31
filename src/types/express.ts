@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { CreateTask, TaskParams } from '@/schemas/task';
+import { CreateTask, TaskParams, UpdateTask } from '@/schemas/task';
 
 declare global {
   namespace Express {
@@ -30,3 +30,6 @@ export interface CreateTaskRequest
     Record<string, never>,
     Record<string, never>
   > {}
+
+export interface UpdateTaskRequest
+  extends ValidatedRequest<UpdateTask, Record<string, never>, TaskParams> {}
