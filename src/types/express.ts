@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { CreateTask } from '@/schemas/task';
+import { CreateTask, TaskParams } from '@/schemas/task';
 
 declare global {
   namespace Express {
@@ -16,6 +16,13 @@ export type ValidatedRequest<
   query: TQuery;
   params: TParams;
 };
+
+export interface TaskParamsRequest
+  extends ValidatedRequest<
+    Record<string, never>,
+    Record<string, never>,
+    TaskParams
+  > {}
 
 export interface CreateTaskRequest
   extends ValidatedRequest<

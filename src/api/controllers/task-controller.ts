@@ -1,10 +1,26 @@
-import { Response } from 'express';
+import { Response, Request } from 'express';
 import { TaskService } from '@/services/task-service';
-import { CreateTaskRequest } from '@/types/express';
+import { CreateTaskRequest, TaskParamsRequest } from '@/types/express';
 import { ApiResponse } from '@/utils/api-response';
 
 export class TaskController {
   constructor(private taskService: TaskService) {}
+
+  async getTasks(_req: Request, res: Response): Promise<void> {
+    const tasks = await this.taskService.getAllTasks();
+    ApiResponse.success(res, tasks);
+  }
+
+  async getTaskById(req: TaskParamsRequest, res: Response): Promise<void> {
+    const task = await this.taskService.getTaskById(req.params.id);
+
+    if (!task) {
+      ApiResponse.notFound(res, 'Task not found');
+      return;
+    }
+
+    ApiResponse.success(res, task);
+  }
 
   async createTask(req: CreateTaskRequest, res: Response): Promise<void> {
     const task = await this.taskService.createTask(req.body);

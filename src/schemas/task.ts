@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+export const taskParamsSchema = z.object({
+  id: z.string().min(1, 'Task ID is required'),
+});
+
 export const createTaskSchema = z.object({
   title: z
     .string()
@@ -19,4 +23,5 @@ export const createTaskSchema = z.object({
   ]),
 });
 
+export type TaskParams = z.infer<typeof taskParamsSchema>;
 export type CreateTask = z.infer<typeof createTaskSchema>;

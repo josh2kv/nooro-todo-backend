@@ -3,6 +3,7 @@
 ### Variables
 @baseUrl = http://localhost:3001
 @contentType = application/json
+@taskId = cmez9um650000puz8lvn2avfl
 
 ### Health Check
 GET {{baseUrl}}/health
@@ -24,6 +25,15 @@ Access-Control-Request-Headers: Content-Type
 # Test 404 handler
 GET {{baseUrl}}/nonexistent-route
 Content-Type: {{contentType}}
+
+### Get All Tasks
+GET {{baseUrl}}/api/tasks
+Content-Type: {{contentType}}
+
+### Get Task by ID
+GET {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
 
 ### Create Task
 POST {{baseUrl}}/api/tasks

@@ -1,10 +1,20 @@
 import { Router } from 'express';
 import { TaskController } from '@/api/controllers/task-controller';
-import { validateBody } from '@/api/middlewares/validation';
-import { createTaskSchema } from '@/schemas/task';
+import { validateBody, validateParams } from '@/api/middlewares/validation';
+import { createTaskSchema, taskParamsSchema } from '@/schemas/task';
 
 export function createTaskRoutes(taskController: TaskController): Router {
   const router = Router() as Router;
+
+  // GET /api/tasks - Get all tasks
+  router.get('/', taskController.getTasks.bind(taskController));
+
+  // GET /api/tasks/:id - Get task by ID
+  router.get(
+    '/:id',
+    validateParams(taskParamsSchema),
+    taskController.getTaskById.bind(taskController)
+  );
 
   // POST /api/tasks - Create new task
   router.post(
