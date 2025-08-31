@@ -31,8 +31,8 @@ export function createTaskRoutes(taskController: TaskController): Router {
     taskController.createTask.bind(taskController)
   );
 
-  // PATCH /api/tasks/:id - Update task
-  router.patch(
+  // PUT /tasks/:id - Update task
+  router.put(
     '/:id',
     validate({
       body: updateTaskSchema,

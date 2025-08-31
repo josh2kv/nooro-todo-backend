@@ -10,7 +10,7 @@ GET {{baseUrl}}/health
 Content-Type: {{contentType}}
 
 ### API Root
-GET {{baseUrl}}/api
+GET {{baseUrl}}/
 Content-Type: {{contentType}}
 
 
@@ -27,16 +27,16 @@ GET {{baseUrl}}/nonexistent-route
 Content-Type: {{contentType}}
 
 ### Get All Tasks
-GET {{baseUrl}}/api/tasks
+GET {{baseUrl}}/tasks
 Content-Type: {{contentType}}
 
 ### Get Task by ID
-GET {{baseUrl}}/api/tasks/{{taskId}}
+GET {{baseUrl}}/tasks/{{taskId}}
 Content-Type: {{contentType}}
 
 
 ### Create Task
-POST {{baseUrl}}/api/tasks
+POST {{baseUrl}}/tasks
 Content-Type: {{contentType}}
 
 {
@@ -46,7 +46,7 @@ Content-Type: {{contentType}}
 
 
 ### Update Task
-PATCH {{baseUrl}}/api/tasks/{{taskId}}
+PUT {{baseUrl}}/tasks/{{taskId}}
 Content-Type: {{contentType}}
 
 {
@@ -57,5 +57,5 @@ Content-Type: {{contentType}}
 
 
 ### Delete Task
-DELETE {{baseUrl}}/api/tasks/{{taskId}}
+DELETE {{baseUrl}}/tasks/{{taskId}}
 Content-Type: {{contentType}}

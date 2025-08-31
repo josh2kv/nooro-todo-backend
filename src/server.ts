@@ -34,7 +34,7 @@ async function startServer(): Promise<void> {
 
     // Create routes with injected dependencies
     const apiRoutes = createApiRoutes(dependencies);
-    app.use('/api', apiRoutes);
+    app.use('/', apiRoutes);
     console.log('✅ Routes configured');
 
     // 404 handler
