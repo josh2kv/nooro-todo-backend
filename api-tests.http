@@ -1,0 +1,35 @@
+### Testing API endpoints using REST Client extension
+
+### Variables
+@baseUrl = http://localhost:3001
+@contentType = application/json
+
+### Health Check
+GET {{baseUrl}}/health
+Content-Type: {{contentType}}
+
+### API Root
+GET {{baseUrl}}/api
+Content-Type: {{contentType}}
+
+
+### CORS Test
+# Test if CORS is properly configured
+OPTIONS {{baseUrl}}/health
+Origin: http://localhost:3000
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: Content-Type
+
+### Error Handling Test
+# Test 404 handler
+GET {{baseUrl}}/nonexistent-route
+Content-Type: {{contentType}}
+
+### Create Task
+POST {{baseUrl}}/api/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "Test Task", 
+  "color": "red"
+}
