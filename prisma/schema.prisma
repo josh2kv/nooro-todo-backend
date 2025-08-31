@@ -16,7 +16,7 @@ datasource db {
 
 model Task {
   id        String   @id @default(cuid())
-  title     String   @db.VarChar(100)
+  title     String   @db.VarChar(300)
   color     String   @db.VarChar(20)
   completed Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at")

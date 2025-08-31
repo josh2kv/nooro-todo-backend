@@ -20,7 +20,7 @@ export const createTaskSchema = z.object({
   title: z
     .string()
     .min(1, 'Title cannot be empty')
-    .max(100, 'Title must be less than 100 characters')
+    .max(300, 'Title must be less than 300 characters')
     .trim(),
   color: taskColorSchema,
 });
@@ -30,7 +30,7 @@ export const updateTaskSchema = z
     title: z
       .string()
       .min(1, 'Title cannot be empty')
-      .max(100, 'Title must be less than 100 characters')
+      .max(300, 'Title must be less than 300 characters')
       .trim()
       .optional(),
     color: taskColorSchema.optional(),
