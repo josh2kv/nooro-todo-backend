@@ -1,3 +1,4 @@
 import env from './env';
+import { connectDatabase, disconnectDatabase } from './database';
 
-export { env };
+export { env, connectDatabase, disconnectDatabase };
